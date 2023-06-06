@@ -52,7 +52,8 @@ Below are the properties used in the search configuration:
 -   `max_string_length`: The maximum string length allowed for a value. If a string exceeds this length, it will be handled according to the `long_string_handling` option.    
 -   `long_string_handling`: Defines how strings exceeding `max_string_length` should be handled. `"truncate"` will cut off the string at the maximum length, while `"split"` will break the string into multiple keys.
 
-### Example of `searches.json` - look at _**`search_config` options (below)**_ for configuring the search in detail
+### Example of `searches.json`
+look at _**`search_config` options (below)**_ for configuring the search in detail
 ```
 {
     "search_and_flatten1":{
