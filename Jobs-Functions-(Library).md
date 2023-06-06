@@ -1,12 +1,12 @@
-## Job: `search_and_flatten_csv`
+# Job: `search_and_flatten_csv`
 
-### Overview
+## Overview
 
 The `search_and_flatten_csv` function is a type of job that allows you to flatten JSON data from files into a CSV format based on the search configurations defined. This is especially useful when dealing with nested JSON structures.
 
 The purpose of the search_and_flatten_csv function is to simplify the process of flattening complex, nested JSON structures into a more manageable and understandable CSV format. This allows you to analyze and process your JSON data more effectively, especially when dealing with large datasets.
 
-### JSON Config File Syntax
+## JSON Config File Syntax
 ```
 {
     "jobs": [
@@ -27,7 +27,7 @@ The purpose of the search_and_flatten_csv function is to simplify the process of
     ]
 }
 ```
-#### Configuration Parameters
+### Configuration Parameters
 Below is an explanation of the configuration parameters in the jobs configuration file:
 -   `type`: The type of job. For this function, it should be `"search_and_flatten_csv"`.    
 -   `name`: The name of the job.    
@@ -38,7 +38,7 @@ Below is an explanation of the configuration parameters in the jobs configuratio
 -   `num_test_rows`: The number of test rows to be generated when the mode is `"test"`.    
 -   `verbose`: A boolean value indicating whether to log additional information during the execution. Set to `true` to enable, `false` to disable.
 
-### Search Configuration
+## Search Configuration
 
 The search configuration is defined in a separate JSON file as specified in `search_config_path`. This JSON file contains the keys to be flattened from the JSON data.
 
@@ -52,7 +52,7 @@ Below are the properties used in the search configuration:
 -   `max_string_length`: The maximum string length allowed. If a string exceeds this length, it will be handled according to the `long_string_handling` option.    
 -   `long_string_handling`: Defines how strings exceeding `max_string_length` should be handled. `"truncate"` will cut off the string at the maximum length, while `"split"` will break the string into multiple keys.
 
-#### Example of `searches.json`
+### Example of `searches.json`
 ```
 {
     "search_and_flatten1":{
