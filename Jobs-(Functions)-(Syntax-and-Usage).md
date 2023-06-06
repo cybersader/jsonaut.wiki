@@ -55,17 +55,17 @@ Below are the properties used in the search configuration:
 ### Example of `searches.json`
 ```
 {
-    "search_and_flatten1":{
+    "orca_vms_and_containers_assets_2023":{
         "root_key":"",
         "search_config":[
-            "some_column_name",
-            "unique_id",
+            "account_name",
+            "asset_unique_id",
             ...
         ],
         ...
     },
-    "search_and_flatten2":{
-        "input_json":"example2.json",
+    "orca_assets_all":{
+        "input_json":"Orca_Inventory_21APR2023_dup.json",
         "root_key":"",
         "search_config":"*",
         ...
@@ -73,4 +73,78 @@ Below are the properties used in the search configuration:
     ...
 }
 ```
-In this example, two separate configurations for `search_config` have been chosen: one that "tabulizes" all of the keys in the JSON file, and the other which does it with a select list of keys.
+In this example, 3 separate configurations for `search_config` have been chosen: one that "tabulizes" all of the keys in the JSON file, and the other which does it with a select list of keys.
+
+### `search_config` Options
+**This is the most important parameter for search configuration!**
+
+The search_config parameter in the search configuration can take a wildcard ("*"), list, or granular (dict) search options.
+
+#### Wildcard Search
+The wildcard search configuration uses an asterisk ("\*") to expand all keys in the JSON depending on the base level options. This is a quick way to flatten all data, but is not recommended for large JSON files with many keys due to performance considerations.
+```
+{
+    "all_the_data": {
+        "root_key": "",
+        "search_config": "*",
+        "similarity_threshold": 1.0,
+        "array_handling": "stringify",
+        "object_handling": "recurse",
+        "allow_dot_notation": true,
+        "max_string_length": 32750,
+        "long_string_handling": "truncate"
+    }
+}
+```
+#### List Search
+The list search configuration allows you to apply base level options to a specific list of keys. This is useful when you want to flatten a subset of the data.
+```
+{
+    "specific_keys_only": {
+        "root_key": "",
+        "search_config": [
+            "key1",
+            "key2",
+            "key3",
+            "key4.subkey",
+            "key5.subkey.subsubkey"
+        ],
+        "similarity_threshold": 1.0,
+        "array_handling": "stringify",
+        "object_handling": "stringify",
+        "allow_dot_notation": true,
+        "max_string_length": 32750,
+        "long_string_handling": "truncate"
+    }
+}
+```
+#### Granular Search
+The granular search configuration applies specific options to each key that is searched for. This provides the most flexibility as you can customize how each key is handled.
+```
+{
+    "granular_control": {
+        "root_key": "",
+        "search_config": {
+            "key1": {
+                "similarity_threshold": 1.0,
+                "array_handling": "stringify",
+                "object_handling": "stringify",
+                "allow_dot_notation": true
+            },
+            "key2": {
+                "similarity_threshold": 0.9,
+                "array_handling": "stringify",
+                "object_handling": "recurse",
+                "allow_dot_notation": false
+            }
+        },
+        "similarity_threshold": 1.0,
+        "array_handling": "stringify",
+        "object_handling": "recurse",
+        "allow_dot_notation": true,
+        "max_string_length": 32750,
+        "long_string_handling": "truncate"
+    }
+}
+```
+In the granular search, you can still specify the base level options, which will act as the default for all keys. However, the specific options within each key will override these base level options.
