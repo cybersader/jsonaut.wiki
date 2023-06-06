@@ -52,22 +52,38 @@ Below are the properties used in the search configuration:
 -   `max_string_length`: The maximum string length allowed for a value. If a string exceeds this length, it will be handled according to the `long_string_handling` option.    
 -   `long_string_handling`: Defines how strings exceeding `max_string_length` should be handled. `"truncate"` will cut off the string at the maximum length, while `"split"` will break the string into multiple keys.
 
-### Example of `searches.json`
+### Example of `searches.json` - look at _**`search_config` options (below)**_ for configuring the search in detail
 ```
 {
-    "orca_vms_and_containers_assets_2023":{
+    "search_and_flatten1":{
         "root_key":"",
-        "search_config":[
+        "search_config":[     # list search
             "account_name",
             "asset_unique_id",
             ...
         ],
         ...
     },
-    "orca_assets_all":{
-        "input_json":"Orca_Inventory_21APR2023_dup.json",
+    "search_and_flatten2":{
         "root_key":"",
-        "search_config":"*",
+        "search_config":"*",  # wildcard search
+        ...
+    },
+    "search_and_flatten3":{
+        "root_key":"",
+        "search_config":      # granular search
+            "key1": {
+                "similarity_threshold": 1.0,
+                "array_handling": "stringify",
+                "object_handling": "stringify",
+                "allow_dot_notation": true
+            },
+            "key2": {
+                "similarity_threshold": 0.9,
+                "array_handling": "stringify",
+                "object_handling": "recurse",
+                "allow_dot_notation": false
+            },
         ...
     },
     ...
@@ -75,7 +91,7 @@ Below are the properties used in the search configuration:
 ```
 In this example, 3 separate configurations for `search_config` have been chosen: one that "tabulizes" all of the keys in the JSON file, and the other which does it with a select list of keys.
 
-### `search_config` Options
+### **`search_config` options**
 **This is the most important parameter for search configuration!**
 
 The search_config parameter in the search configuration can take a wildcard ("*"), list, or granular (dict) search options.
