@@ -43,13 +43,13 @@ Below is an explanation of the configuration parameters in the jobs configuratio
 The search configuration is defined in a separate JSON file as specified in `search_config_path`. This JSON file contains the keys to be flattened from the JSON data.
 
 Below are the properties used in the search configuration:
--   `root_key`: The root key from where the search should begin in the JSON structure. If this is an empty string, the search begins from the top level.    
+-   `root_key`: The root key from where the search should begin in the JSON structure. If this is an empty string, the search begins from the top level. If the input JSON is one single object, this will result in one row in a CSV. If the root key points to an array of objects, then the result will be multiple rows in the outputted CSV.    
 -   `search_config`: An array of keys or a string `"*"` indicating that all keys should be included. This can also be an object that defines specific properties for each key.    
 -   `similarity_threshold`: A decimal value ranging from 0 to 1 indicating the threshold of similarity when comparing keys.    
--   `array_handling`: Defines how array data should be handled. The `"stringify"` option converts the entire array into a single string, while `"recurse"` treats each element in the array as a separate entity.    
--   `object_handling`: Defines how object data should be handled. The `"stringify"` option converts the entire object into a single string, while `"recurse"` flattens the object into multiple keys.    
--   `allow_dot_notation`: A boolean indicating whether dot notation should be allowed in keys. If `true`, keys can be accessed as `"object.key"`. If `false`, they must be accessed as `["object"]["key"]`.    
--   `max_string_length`: The maximum string length allowed. If a string exceeds this length, it will be handled according to the `long_string_handling` option.    
+-   `array_handling`: Defines how array data should be handled. The `"stringify"` option converts the entire array into a single string, while `"explode"` treats each element in the array as a separate entity, and `"vertical"` makes new columns for up to the max # of items in that array over the whole JSON file.    
+-   `object_handling`: Defines how object data should be handled. The `"stringify"` option converts the applicable object or value into a single string, while `"explode"` flattens the object into all of its children keys (using dot notation - "parent_key.child.grandchild").    
+-   `allow_dot_notation`: A boolean indicating whether dot notation should be use to find keys. If `true`, keys can be accessed as `"object.key"`. If `false`, the program will go slower, but it can utilize `similarity_threshold` to use "jaccard index" to find keys that approximately match.    
+-   `max_string_length`: The maximum string length allowed for a value. If a string exceeds this length, it will be handled according to the `long_string_handling` option.    
 -   `long_string_handling`: Defines how strings exceeding `max_string_length` should be handled. `"truncate"` will cut off the string at the maximum length, while `"split"` will break the string into multiple keys.
 
 ### Example of `searches.json`
