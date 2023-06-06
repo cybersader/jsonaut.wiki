@@ -1,5 +1,3 @@
-# Job: `search_and_flatten_csv`
-
 ## Overview
 
 The `search_and_flatten_csv` function is a type of job that allows you to flatten JSON data from files into a CSV format based on the search configurations defined. This is especially useful when dealing with nested JSON structures.
