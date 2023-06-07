@@ -96,7 +96,7 @@ In this example, 3 separate configurations for `search_config` have been chosen:
 The search_config parameter in the search configuration can take a wildcard ("*"), list, or granular (dict) search options.
 
 #### Wildcard Search
-The wildcard search configuration uses an asterisk ("\*") to expand all keys in the JSON depending on the base level options. This is a quick way to flatten all data, but is not recommended for large JSON files with many keys due to performance considerations and issues that still haven't been solved with the "DynamicDictWriter" function and "searchAndFlatten".
+The wildcard search configuration uses an asterisk ("\*") to expand all keys in the JSON depending on the base level options. This is a quick way to flatten all data, but is not recommended for large JSON files with many keys due to performance considerations and issues that still haven't been solved with the "`DynamicDictWriter`" function and "`searchAndFlatten`".
 ```
 {
     "all_the_data": {
